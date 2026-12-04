@@ -79,7 +79,9 @@ impl HTMLElement {
     #[napi(getter, js_name = "innerHTML")]
     pub fn inner_html(&self) -> String {
         let fragment = Html::parse_fragment(&self.outer_html);
-        let element = self.get_real_element(&fragment).unwrap();
+        let Some(element) = self.get_real_element(&fragment) else {
+            return String::new();
+        };
         return element.inner_html();
     }
 
